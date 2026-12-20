@@ -9,10 +9,10 @@ A worker's EPF final-settlement claim (Form 19) comes in as four papers. The wor
 | File | What it is |
 |---|---|
 | `workflow.json` | The workflow. Import it in the Playground: Templates → Import… |
-| `cases/C01..C18/` | 18 synthetic claim bundles, four PDFs each (claim form, bank proof, Aadhaar, UAN card) |
-| `cases/cases.csv` | Expected outcome and the planted defect for every case, written before any run |
+| `patram-source.zip` | Everything in one download, including the 18 case folders `cases/C01..C18/` (four PDFs each) |
+| `cases.csv` | Expected outcome and the planted defect for every case, written before any run |
 | `results.csv` | What each run actually decided, with the checks passed / flagged / failed |
-| `gen_docs.py` | Generates every case bundle. Run it to rebuild `cases/` from scratch |
+| `gen_docs.py` | Generates every case bundle. Run it to rebuild every `cases/Cxx/` folder from scratch |
 | `write-up.pdf` | The two-page write-up |
 | `shots/` | Screenshots of the workflow and a run |
 
