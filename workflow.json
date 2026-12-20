@@ -1,0 +1,455 @@
+{
+ "id": "px3i4iyl",
+ "name": "EPF final-settlement triage",
+ "blocks": [
+  {
+   "id": "d1",
+   "title": "Claim form (Form 19)",
+   "type": "document",
+   "expected": "an EPF final settlement claim form, Form 19, filled in",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "Claim form",
+   "after": []
+  },
+  {
+   "id": "d2",
+   "title": "Bank proof",
+   "type": "document",
+   "expected": "a cancelled cheque or a bank passbook page showing the account number and IFSC",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "Bank proof",
+   "after": [
+    "d1"
+   ]
+  },
+  {
+   "id": "d3",
+   "title": "Aadhaar card",
+   "type": "document",
+   "expected": "an Aadhaar card, front side, number masked to the last four digits",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "Aadhaar card",
+   "after": [
+    "d2"
+   ]
+  },
+  {
+   "id": "d4",
+   "title": "UAN card",
+   "type": "document",
+   "expected": "a UAN card or employer page showing the 12-digit Universal Account Number",
+   "verify": false,
+   "onMismatch": "stop",
+   "sample": null,
+   "fileName": null,
+   "slot": "UAN card",
+   "after": [
+    "d3"
+   ]
+  },
+  {
+   "id": "e1",
+   "title": "From the claim form",
+   "after": [
+    "d1"
+   ],
+   "type": "extract",
+   "doc": "d1",
+   "pages": {
+    "mode": "all",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "form_title",
+     "kind": "str",
+     "hint": "the form number and title printed at the top, for example Form 19 - Application for final settlement"
+    },
+    {
+     "key": "member_name",
+     "kind": "str",
+     "hint": "the member's name as written in box 2"
+    },
+    {
+     "key": "father_name",
+     "kind": "str",
+     "hint": "box 3"
+    },
+    {
+     "key": "uan_on_form",
+     "kind": "code",
+     "hint": "the 12-digit Universal Account Number in box 1, digits only"
+    },
+    {
+     "key": "aadhaar_last4_on_form",
+     "kind": "code",
+     "hint": "the last four digits in box 4"
+    },
+    {
+     "key": "bank_account_on_form",
+     "kind": "code",
+     "hint": "the bank account number in box 5, digits only"
+    },
+    {
+     "key": "ifsc_on_form",
+     "kind": "code",
+     "hint": "the IFSC code in box 6"
+    },
+    {
+     "key": "date_of_joining",
+     "kind": "date",
+     "hint": "box 7, date of joining"
+    },
+    {
+     "key": "date_of_exit",
+     "kind": "date",
+     "hint": "box 8, date of leaving"
+    },
+    {
+     "key": "reason_for_leaving",
+     "kind": "str",
+     "hint": "box 9, reason for leaving service"
+    },
+    {
+     "key": "member_signed",
+     "kind": "bool",
+     "hint": "true if a signature is written above 'Signature of member'"
+    },
+    {
+     "key": "employer_attested",
+     "kind": "bool",
+     "hint": "true if box 10 shows an employer seal or an authorised signature"
+    }
+   ],
+   "when": null
+  },
+  {
+   "id": "e2",
+   "title": "From the bank proof",
+   "after": [
+    "d2"
+   ],
+   "type": "extract",
+   "doc": "d2",
+   "pages": {
+    "mode": "all",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "account_holder_name",
+     "kind": "str",
+     "hint": "the name the account is held in"
+    },
+    {
+     "key": "account_number",
+     "kind": "code",
+     "hint": "the account number, digits only"
+    },
+    {
+     "key": "ifsc",
+     "kind": "code",
+     "hint": "the IFSC code of the branch"
+    },
+    {
+     "key": "bank_name",
+     "kind": "str",
+     "hint": "the bank's name"
+    }
+   ],
+   "when": null
+  },
+  {
+   "id": "e3",
+   "title": "From the Aadhaar card",
+   "after": [
+    "d3"
+   ],
+   "type": "extract",
+   "doc": "d3",
+   "pages": {
+    "mode": "all",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "name",
+     "kind": "str",
+     "hint": "the name as printed"
+    },
+    {
+     "key": "dob",
+     "kind": "date",
+     "hint": "date of birth"
+    },
+    {
+     "key": "aadhaar_last4",
+     "kind": "code",
+     "hint": "the last four digits of the Aadhaar number"
+    }
+   ],
+   "when": null
+  },
+  {
+   "id": "e4",
+   "title": "From the UAN card",
+   "after": [
+    "d4"
+   ],
+   "type": "extract",
+   "doc": "d4",
+   "pages": {
+    "mode": "all",
+    "list": ""
+   },
+   "fields": [
+    {
+     "key": "uan",
+     "kind": "code",
+     "hint": "the 12-digit UAN, digits only"
+    },
+    {
+     "key": "name_on_uan",
+     "kind": "str",
+     "hint": "the name printed on the card"
+    }
+   ],
+   "when": null
+  },
+  {
+   "id": "c1",
+   "title": "Claim checks",
+   "after": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "type": "check",
+   "rules": [
+    {
+     "id": "29326ml",
+     "field": "e1.form_title",
+     "op": "contains",
+     "value": "19",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "label": "The claim is filed on Form 19 (final settlement)"
+    },
+    {
+     "id": "64lg2tj",
+     "field": "e1.uan_on_form",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "label": "The UAN is written on the form"
+    },
+    {
+     "id": "f8cz2ka",
+     "field": "e1.uan_on_form",
+     "op": "same_as",
+     "value": "",
+     "value2": "",
+     "other": "e4.uan",
+     "severity": "flag",
+     "label": "The UAN matches the UAN card"
+    },
+    {
+     "id": "7edcmpb",
+     "field": "e1.member_name",
+     "op": "name_match",
+     "value": "",
+     "value2": "",
+     "other": "e3.name",
+     "severity": "fail",
+     "label": "The member's name matches the Aadhaar"
+    },
+    {
+     "id": "3u2m7os",
+     "field": "e1.member_name",
+     "op": "name_match",
+     "value": "",
+     "value2": "",
+     "other": "e2.account_holder_name",
+     "severity": "flag",
+     "label": "The member's name matches the bank record"
+    },
+    {
+     "id": "5af3r09",
+     "field": "e3.name",
+     "op": "name_match",
+     "value": "",
+     "value2": "",
+     "other": "e2.account_holder_name",
+     "severity": "flag",
+     "label": "The Aadhaar name matches the bank record"
+    },
+    {
+     "id": "fquo6sb",
+     "field": "e1.bank_account_on_form",
+     "op": "same_as",
+     "value": "",
+     "value2": "",
+     "other": "e2.account_number",
+     "severity": "fail",
+     "label": "The account number matches the bank proof"
+    },
+    {
+     "id": "egzgsye",
+     "field": "e1.ifsc_on_form",
+     "op": "same_as",
+     "value": "",
+     "value2": "",
+     "other": "e2.ifsc",
+     "severity": "flag",
+     "label": "The IFSC matches the bank proof"
+    },
+    {
+     "id": "bannd4y",
+     "field": "e1.ifsc_on_form",
+     "op": "valid",
+     "value": "ifsc",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "label": "The IFSC on the form is a valid IFSC"
+    },
+    {
+     "id": "z0emrvf",
+     "field": "e1.aadhaar_last4_on_form",
+     "op": "same_as",
+     "value": "",
+     "value2": "",
+     "other": "e3.aadhaar_last4",
+     "severity": "flag",
+     "label": "The Aadhaar last four match the card"
+    },
+    {
+     "id": "tva0hip",
+     "field": "e1.date_of_exit",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "label": "The date of leaving is filled in"
+    },
+    {
+     "id": "gad35l9",
+     "field": "e1.date_of_exit",
+     "op": "after",
+     "value": "",
+     "value2": "",
+     "other": "e1.date_of_joining",
+     "severity": "fail",
+     "label": "The date of leaving is after the date of joining"
+    },
+    {
+     "id": "m26mi0y",
+     "field": "e1.date_of_joining",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "label": "The date of joining is filled in"
+    },
+    {
+     "id": "hz0nart",
+     "field": "e1.member_signed",
+     "op": "equals",
+     "value": "true",
+     "value2": "",
+     "other": "",
+     "severity": "fail",
+     "label": "The member has signed the declaration"
+    },
+    {
+     "id": "bnlzgcj",
+     "field": "e1.employer_attested",
+     "op": "equals",
+     "value": "true",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "label": "The employer has attested the form"
+    },
+    {
+     "id": "n2qavsy",
+     "field": "e2.account_number",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "label": "The bank account number can be read"
+    },
+    {
+     "id": "eefnpax",
+     "field": "e3.aadhaar_last4",
+     "op": "present",
+     "value": "",
+     "value2": "",
+     "other": "",
+     "severity": "flag",
+     "label": "The Aadhaar last four can be read"
+    }
+   ],
+   "when": null
+  },
+  {
+   "id": "r1",
+   "title": "Claims desk",
+   "after": [
+    "c1"
+   ],
+   "type": "review",
+   "instruction": "Claims desk: read every item marked for review. Correct a value Patram misread where the paper shows it clearly; send the claim back to the member where the paper really is wrong. Approve to file the claim, or reject to return it.",
+   "editable": true,
+   "ports": true,
+   "when": null
+  },
+  {
+   "id": "r2",
+   "title": "Employer attestation desk",
+   "after": [
+    "r1"
+   ],
+   "type": "review",
+   "instruction": "Attestation desk: box 10 is empty. Ask the establishment for the employer certificate before the claim is filed, and record when it arrives.",
+   "editable": true,
+   "ports": true,
+   "when": {
+    "block": "",
+    "mode": "all",
+    "items": [
+     {
+      "block": "e1",
+      "field": "employer_attested",
+      "op": "equals",
+      "value": "false"
+     }
+    ]
+   }
+  }
+ ],
+ "version": 2,
+ "real": [
+  "Check the UAN on the EPFO member portal and that Aadhaar is seeded",
+  "Validate the IFSC and account number with the bank's penny-drop or name-lookup API",
+  "Confirm the date of exit is marked in the establishment's ECR",
+  "Pull the member's passbook from the EPFO portal for the service history"
+ ]
+}

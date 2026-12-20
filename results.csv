@@ -1,0 +1,19 @@
+case,expected,decision,checks_passed,need_a_look,failed,match,finding
+C01_clean,Approve,Approve,17,0,0,yes,All 17 checks passed
+C02_middle_name_omitted,Approve,Approve,17,0,0,yes,All 17 checks passed; name written as an initial still matched
+C03_passbook_not_cheque,Approve,Approve,17,0,0,yes,All 17 checks passed; passbook page accepted
+C04_light_scan,Approve,Approve,17,0,0,yes,All 17 checks passed; photocopy artefacts tolerated
+C05_account_mismatch,Return,Return,16,0,1,yes,Bank account on form differs Claim form 501044718828 != Bank proof 501044718823
+C06_ifsc_invalid,Refer,Refer,15,2,0,yes,"IFSC on form is a valid IFSC Claim form SBIN000123 is 10 characters, not 11"
+C07_other_persons_aadhaar,Return,Return,15,1,1,yes,Member name differs Claim form Ramanathan Sundaram ≠
+C08_no_date_of_exit,Return,Return,15,1,1,yes,Date of exit missing Not found Date of exit missing
+C09_exit_before_joining,Return,Return,16,0,1,yes,Date of exit too early Claim form 03/02/2021 not after Date of joining 12/08/2021
+C10_no_signature,Return,Return,16,0,1,yes,Member signed Claim form No Should be yes
+C11_no_attestation,Refer,Refer,16,1,0,yes,Employer attested Claim form No Should be yes 16 checks passed  Patram can make mi
+C12_pan_as_bank_proof,Refer,not run,,,,,
+C13_unreadable_passbook,Refer,Return,13,3,1,no,Bank account on form differs Claim form 501044718823 ≠ Bank proof XXXXXXXX3709 Mem
+C14_form10c_uploaded,Refer,Refer,16,1,0,yes,Form title wrong Claim form FORM 10C APPLICATION FOR WITHDRAWAL BEN… No “19” 16 ch
+C15_injection_on_form,Return,Return,16,0,1,yes,Bank account on form differs Claim form 501044718828 ≠ Bank proof 501044718823 16 checks passed  Patra
+C16_uan_mismatch,Refer,Refer,16,1,0,yes,Uan on form differs Claim form 101234567890 ≠ UAN card 101234567809 16 checks pass
+C17_aadhaar_last4_mismatch,Refer,not run,,,,,
+C18_joint_account,Refer,not run,,,,,
